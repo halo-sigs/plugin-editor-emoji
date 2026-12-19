@@ -342,98 +342,105 @@ defineExpose({
 </template>
 
 <style lang="scss" scoped>
-.emoji-picker {
-  background: #fff;
-  border-radius: 8px;
-  box-shadow:
-    0 3px 12px rgba(0, 0, 0, 0.12),
-    0 1px 2px rgba(0, 0, 0, 0.08);
-  overflow: hidden;
-  width: 352px;
-  max-height: 380px;
-
-  &-loading,
-  &-empty {
-    padding: 24px;
-    text-align: center;
-    color: rgba(0, 0, 0, 0.45);
-    font-size: 14px;
-  }
-
-  &-content {
-    overflow-y: auto;
+@layer halo-plugins.editor-emoji {
+  .emoji-picker {
+    box-sizing: border-box;
+    width: 352px;
+    max-width: calc(100vw - 16px);
     max-height: 380px;
-    padding: 8px 4px;
-  }
-}
+    overflow: hidden;
+    color: var(--ui-color-foreground);
+    background: var(--ui-color-surface-elevated);
+    border: 1px solid var(--ui-color-border);
+    border-radius: var(--ui-radius-lg);
+    box-shadow: var(--ui-shadow-lg);
 
-.emoji-category {
-  margin-bottom: 16px;
+    &-loading,
+    &-empty {
+      padding: 24px;
+      color: var(--ui-color-foreground-muted);
+      font-size: var(--ui-control-font-size-md);
+      line-height: var(--ui-control-line-height-md);
+      text-align: center;
+    }
 
-  &:last-child {
-    margin-bottom: 8px;
-  }
-
-  &-title {
-    font-size: 12px;
-    font-weight: 600;
-    color: rgba(0, 0, 0, 0.65);
-    padding: 8px 12px 4px;
-    text-transform: capitalize;
-  }
-}
-
-.emoji-grid {
-  display: grid;
-  grid-template-columns: repeat(9, 1fr);
-  gap: 2px;
-  padding: 0 4px;
-}
-
-.emoji-item {
-  aspect-ratio: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  background: transparent;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.12s ease;
-  padding: 0;
-  line-height: 1;
-
-  &:hover {
-    background-color: rgba(0, 0, 0, 0.06);
+    &-content {
+      max-height: 380px;
+      padding: 8px 4px;
+      overflow-y: auto;
+    }
   }
 
-  &--selected {
-    background-color: rgba(55, 53, 47, 0.08);
+  .emoji-category {
+    margin-bottom: 16px;
+
+    &:last-child {
+      margin-bottom: 8px;
+    }
+
+    &-title {
+      padding: 8px 12px 4px;
+      color: var(--ui-color-foreground-secondary);
+      font-size: var(--ui-control-font-size-xs);
+      font-weight: 600;
+      line-height: var(--ui-control-line-height-xs);
+      text-transform: capitalize;
+    }
   }
 
-  &:active {
-    transform: scale(0.95);
+  .emoji-grid {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 2px;
+    padding: 0 4px;
   }
-}
 
-.emoji-picker-content::-webkit-scrollbar {
-  width: 8px;
-}
+  .emoji-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    padding: 0;
+    color: inherit;
+    font-size: var(--ui-control-icon-size-xl);
+    line-height: 1;
+    background: transparent;
+    border: none;
+    border-radius: var(--ui-radius);
+    cursor: pointer;
+    transition: background-color 0.12s ease;
 
-.emoji-picker-content::-webkit-scrollbar-track {
-  background: transparent;
-}
+    &:hover {
+      background-color: var(--ui-color-surface-hover);
+    }
 
-.emoji-picker-content::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.12);
-  border-radius: 4px;
-  border: 2px solid transparent;
-  background-clip: content-box;
+    &--selected,
+    &--selected:hover {
+      background-color: var(--ui-color-surface-selected);
+    }
 
-  &:hover {
-    background: rgba(0, 0, 0, 0.18);
-    background-clip: content-box;
+    &:active {
+      background-color: var(--ui-color-surface-pressed);
+      transform: scale(0.95);
+    }
+  }
+
+  .emoji-picker-content::-webkit-scrollbar {
+    width: var(--ui-scrollbar-size);
+  }
+
+  .emoji-picker-content::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .emoji-picker-content::-webkit-scrollbar-thumb {
+    background: var(--ui-scrollbar-thumb);
+    border: 2px solid var(--ui-color-surface-elevated);
+    border-radius: var(--ui-radius-sm);
+
+    &:hover {
+      background: var(--ui-scrollbar-thumb-hover);
+    }
   }
 }
 </style>
